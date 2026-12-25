@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тетрадь мультиков</title>
 <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#f6f9ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <script>
@@ -22,6 +27,21 @@
   for (const code of page.scripts) {
     const part = document.createElement('script'); part.textContent = code; document.body.append(part);
   }
+})();
+</script>
+<script>
+(() => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    if (location.hash.startsWith('#edit-') || document.getElementById('install')) return;
+    const button = document.createElement('button');
+    button.id = 'install';
+    button.textContent = 'Установить приложение';
+    button.style.cssText = 'display:block;margin:12px auto';
+    button.onclick = () => { event.prompt(); button.remove(); };
+    document.querySelector('header').append(button);
+  });
 })();
 </script>
 </body>
